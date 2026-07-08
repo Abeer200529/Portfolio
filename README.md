@@ -1,8 +1,8 @@
 # Personal Portfolio Website
 
-A responsive personal portfolio website built using **Spring Boot**, **HTML**, and **CSS**. It showcases my profile, skills, projects, education, and contact information through a simple and modern interface.
+A responsive personal portfolio website built using **Spring Boot**, **HTML**, and **CSS**. It showcases my skills, projects, education, and contact information with a clean and modern design.
 
-## 🚀 Live Demo
+## 🌐 Live Demo
 
 https://abeeragarwalportfolio.azurewebsites.net
 
@@ -15,15 +15,13 @@ https://abeeragarwalportfolio.azurewebsites.net
 - Maven
 - Microsoft Azure App Service
 
-## ▶️ Run Locally
+## ✨ Features
 
-```bash
-git clone https://github.com/your-username/portfolio-website.git
-cd portfolio-website
-mvn spring-boot:run
-```
-
-Open **http://localhost:8080** in your browser.
+- Responsive design
+- About Me section
+- Skills showcase
+- Projects section
+- Contact information
 
 ## 👤 Author
 
