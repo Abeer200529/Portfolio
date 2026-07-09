@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abeer Agarwal — Portfolio</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-logo">AA</div>
+    <div class="nav-links">
+        <a href="#top" class="nav-link nav-active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+    </div>
+    <a th:href="@{/images/Resume.pdf}" class="btn-outline nav-resume" download>Resume</a>
+</nav>
+
+<header class="hero" id="top">
+    <img th:src="@{/images/Profile.jpeg}" alt="Abeer Agarwal" class="profile-photo">
+
+    <p class="status-badge">Open to Opportunities</p>
+
+    <p class="greeting">Hi, my name is</p>
+    <h1 th:text="${name}">Abeer Agarwal</h1>
+    <div class="gradient-underline"></div>
+
+    <div class="role-tag">
+        <span class="role-icon">&lt;/&gt;</span>
+        <span>Backend Engineer</span>
+    </div>
+
+    <p class="hero-sub">Software Engineer — Backend &amp; Full-Stack</p>
+
+    <div class="cta-row">
+        <a href="#projects" class="btn-primary">View Projects &rarr;</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+
+    <div class="social-row">
+        <a href="https://github.com/Abeer200529" class="social-icon-circle" target="_blank" aria-label="GitHub">GH</a>
+        <a href="https://linkedin.com/in/abeer-agarwal-34565131a" class="social-icon-circle" target="_blank" aria-label="LinkedIn">in</a>
+        <a href="mailto:abeeragarwal36@gmail.com" class="social-icon-circle" aria-label="Email">@</a>
+    </div>
+</header>
+
+<section id="about">
+    <h2>About</h2>
+    <div class="card">
+        <p th:text="${aboutText}">About content goes here.</p>
+    </div>
+</section>
+
+<section id="skills">
+    <h2>Technical Skills</h2>
+    <div class="card">
+        <h4 style="margin: 0 0 10px 0; color: #888;">Languages</h4>
+        <div class="skills-container">
+            <span th:each="skill, iterStat : ${languages}">
+                <span class="skill-pill" th:text="${skill}">Skill</span>
+                <span th:unless="${iterStat.last}">, </span>
+            </span>
+        </div>
+
+        <h4 style="margin: 20px 0 10px 0; color: #888;">Developer Tools</h4>
+        <div class="skills-container">
+            <span th:each="tool, iterStat : ${tools}">
+                <span class="skill-pill" th:text="${tool}">Tool</span>
+                <span th:unless="${iterStat.last}">, </span>
+            </span>
+        </div>
+
+        <h4 style="margin: 20px 0 10px 0; color: #888;">Technologies / Frameworks</h4>
+        <div class="skills-container">
+            <span th:each="tech, iterStat : ${techs}">
+                <span class="skill-pill" th:text="${tech}">Tech</span>
+                <span th:unless="${iterStat.last}">, </span>
+            </span>
+        </div>
+    </div>
+</section>
+
+<section id="experience">
+    <h2>Experience</h2>
+    <div class="card" th:each="experience : ${experiences}">
+        <h3 th:text="${experience.title}">Role</h3>
+        <p><strong><span th:text="${experience.companyName}">Company</span></strong> | <span th:text="${experience.duration}">Duration</span></p>
+        <p th:text="${experience.description}">Description</p>
+    </div>
+</section>
+
+<section id="education">
+    <h2>Education</h2>
+    <div class="card" th:each="education : ${educations}">
+        <h3 th:text="${education.title}">Role</h3>
+        <p th:text="${education.institute}">Institute</p>
+        <p th:text="${education.time}">Year</p>
+        <p th:text="${education.percentage}">Scored</p>
+    </div>
+</section>
+
+<section id="projects">
+    <h2>Projects</h2>
+    <div class="card" th:each="project : ${projects}">
+        <h3 th:text="${project.title}">Project Title</h3>
+        <p th:text="${project.description}">Description</p>
+        <p style="margin-top: 10px; font-size: 0.9rem;"><strong>Tech:</strong> <span th:text="${project.techStack}">Tech Stack</span></p>
+    </div>
+</section>
+
+<section id="achievements">
+    <h2>Achievements</h2>
+    <div class="card">
+        <ul style="list-style-type: none; padding: 0;">
+            <li th:each="cert : ${achievements}" style="margin-bottom: 12px; padding-left: 20px; position: relative;">
+                <span style="position: absolute; left: 0;">🎓</span>
+                <span th:text="${cert}">Certification Name</span>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<footer id="contact" class="contact-footer">
+    <h2>Contact</h2>
+    <p>Reach me any time at <a th:href="'mailto:' + 'abeeragarwal36@gmail.com'" class="link-pill">abeeragarwal36@gmail.com</a></p>
+</footer>
+
+</body>
+</html>
